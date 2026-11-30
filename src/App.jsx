@@ -5,7 +5,7 @@ import Services from "./components/Services";
 import Gallery from "./components/Gallery";
 import GoogleReviews from "./components/GoogleReviews";
 import Contact from "./components/Contact";
-import Footer from "./assets/Footer";
+import Footer from "./components/Footer";
 
 function App() {
   return (
