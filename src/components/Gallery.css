@@ -2,7 +2,7 @@
 
 .gallery-section {
   width: 100%;
-  padding: 110px 8%;
+  padding: 110px 8% 60px;
   background: #f5f6f4;
   overflow: hidden;
 }
@@ -234,7 +234,7 @@
 
 @media (max-width: 600px) {
   .gallery-section {
-    padding: 70px 5%;
+    padding: 70px 5% 35px;
   }
 
   .gallery-heading {
