@@ -5,6 +5,7 @@ import Services from "./components/Services";
 import Gallery from "./components/Gallery";
 import GoogleReviews from "./components/GoogleReviews";
 import Contact from "./components/Contact";
+import Footer from "./assets/Footer";
 
 function App() {
   return (
@@ -16,6 +17,7 @@ function App() {
       <Gallery />
       <GoogleReviews />
       <Contact />
+      <Footer />
     </>
   );
 }
