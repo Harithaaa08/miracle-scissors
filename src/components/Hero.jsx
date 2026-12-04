@@ -3,7 +3,7 @@ import "./Hero.css";
 
 function Hero() {
   return (
-    <section className="hero">
+    <section className="hero" id="home">
       <div className="hero-overlay"></div>
 
       <div className="hero-content">
@@ -21,10 +21,10 @@ function Hero() {
 
         <p className="hero-quote">Where Style Meets Its Masterpiece</p>
 
-        <button className="hero-primary">
+        <a href="#services" className="hero-primary">
           Explore Services
-          <span> →</span>
-        </button>
+          <span>↗</span>
+        </a>
       </div>
     </section>
   );
