@@ -1,6 +1,3 @@
-import React from "react";
-import "./Gallery.css";
-
 import { useEffect, useRef } from "react";
 import "./Gallery.css";
 
@@ -85,22 +82,6 @@ const galleryImages = [
       "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85",
     className: "",
   },
-  //   {
-  //     id: 11,
-  //     title: "Hair Care and Styling",
-  //     category: "Hair Care",
-  //     image:
-  //       "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=900&q=85",
-  //     className: "gallery-tall",
-  //   },
-  //   {
-  //     id: 12,
-  //     title: "Bridal Beauty",
-  //     category: "Bridal",
-  //     image:
-  //       "https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=85",
-  //     className: "",
-  //   },
 ];
 
 function Gallery() {
@@ -118,9 +99,7 @@ function Gallery() {
           observer.disconnect();
         }
       },
-      {
-        threshold: 0.1,
-      },
+      { threshold: 0.1 },
     );
 
     observer.observe(section);
@@ -149,7 +128,7 @@ function Gallery() {
             <div
               className={`gallery-item ${item.className}`}
               key={item.id}
-              style={{ "--gallery-delay": `${index * 0.15}s` }}
+              style={{ "--gallery-delay": `${index * 0.12}s` }}
             >
               <img src={item.image} alt={item.title} loading="lazy" />
 
@@ -158,6 +137,7 @@ function Gallery() {
                   <span>{item.category}</span>
                   <h3>{item.title}</h3>
                 </div>
+
                 <span className="gallery-arrow">↗</span>
               </div>
             </div>
