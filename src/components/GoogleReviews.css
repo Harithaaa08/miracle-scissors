@@ -2,12 +2,13 @@
 
 .google-reviews-section {
   width: 100%;
-  padding: 60px 8% 110px;
+  padding: 60px 8% 35px;
   background: #f5f6f4;
-  overflow: hidden;
+  overflow: clip;
 }
 
 .reviews-container {
+  width: 100%;
   max-width: 1400px;
   margin: 0 auto;
 }
@@ -15,12 +16,12 @@
 /* HEADING */
 
 .reviews-heading {
-  text-align: center;
+  width: 100%;
   max-width: 700px;
   margin: 0 auto 45px;
-
+  text-align: center;
   opacity: 0;
-  translate: 0 35px;
+  translate: 0 30px;
 }
 
 .reviews-heading > span {
@@ -31,11 +32,12 @@
 }
 
 .reviews-heading h2 {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(34px, 4vw, 52px);
-  color: #303d49;
   margin: 15px 0;
+  color: #303d49;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(32px, 4vw, 52px);
   font-weight: 700;
+  line-height: 1.2;
 }
 
 .reviews-heading h2 span {
@@ -52,9 +54,8 @@
 /* GOOGLE SUMMARY */
 
 .reviews-summary {
+  margin-bottom: 50px;
   text-align: center;
-  margin-bottom: 55px;
-
   opacity: 0;
   translate: 0 25px;
 }
@@ -64,7 +65,6 @@
   align-items: center;
   justify-content: center;
   gap: 9px;
-
   color: #303d49;
   font-size: 16px;
   font-weight: 600;
@@ -74,7 +74,6 @@
 .review-google-g {
   font-family: Arial, sans-serif;
   font-weight: 700;
-
   background: conic-gradient(
     from -45deg,
     #4285f4 0deg 90deg,
@@ -82,7 +81,6 @@
     #fbbc05 180deg 270deg,
     #ea4335 270deg 360deg
   );
-
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
@@ -109,16 +107,16 @@
 }
 
 .reviews-summary > p {
+  margin-top: 5px;
   color: #888;
   font-size: 12px;
-  margin-top: 5px;
 }
 
 /* REVIEW GRID */
 
 .reviews-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -126,21 +124,17 @@
 
 .review-card {
   position: relative;
-  padding: 30px 27px;
+  display: flex;
+  min-width: 0;
   min-height: 245px;
-
+  flex-direction: column;
+  padding: 30px 27px;
   background: #fff;
   border: 1px solid #eee9e2;
   border-radius: 5px;
-
-  display: flex;
-  flex-direction: column;
-
   box-shadow: 0 8px 30px rgba(48, 61, 73, 0.035);
-
   opacity: 0;
-  translate: 0 40px;
-
+  translate: 0 35px;
   transition:
     transform 0.4s ease,
     box-shadow 0.4s ease,
@@ -148,9 +142,8 @@
 }
 
 .review-card:hover {
-  transform: translateY(-7px);
+  transform: translateY(-6px);
   border-color: #cbb596;
-
   box-shadow: 0 15px 35px rgba(48, 61, 73, 0.09);
 }
 
@@ -160,20 +153,18 @@
   display: flex;
   align-items: center;
   gap: 13px;
+  min-width: 0;
 }
 
 .review-avatar {
+  display: flex;
   width: 43px;
   height: 43px;
-  flex-shrink: 0;
-
-  display: flex;
+  flex: 0 0 43px;
   align-items: center;
   justify-content: center;
-
   border-radius: 50%;
   background: #e9e1d6;
-
   color: #806a4e;
   font-family: "Playfair Display", serif;
   font-size: 19px;
@@ -185,10 +176,11 @@
 }
 
 .review-user h3 {
+  margin-bottom: 5px;
   color: #303d49;
   font-size: 14px;
   font-weight: 600;
-  margin-bottom: 5px;
+  overflow-wrap: anywhere;
 }
 
 .review-user span {
@@ -197,28 +189,29 @@
 }
 
 .review-google-g {
+  flex: 0 0 auto;
   font-size: 23px;
 }
 
 /* REVIEW TEXT */
 
 .review-quote-mark {
+  height: 27px;
+  margin-top: 20px;
   color: #c4a77e;
   font-family: "Playfair Display", serif;
   font-size: 48px;
   line-height: 1;
-  margin-top: 20px;
-  height: 27px;
 }
 
 .review-text {
+  flex: 1;
+  margin: 12px 0 25px;
   color: #686868;
   font-size: 13px;
   line-height: 1.9;
   letter-spacing: 0.15px;
-
-  margin: 12px 0 25px;
-  flex: 1;
+  overflow-wrap: anywhere;
 }
 
 /* CARD FOOTER */
@@ -248,29 +241,31 @@
 
 .reviews-actions {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 15px;
   margin-top: 50px;
-  flex-wrap: wrap;
 }
 
 .google-btn,
 .google-btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 14px 28px;
-
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 1.5px;
-
+  text-align: center;
   text-decoration: none;
   transition: all 0.3s ease;
 }
 
 .google-btn {
+  border: 1px solid #303d49;
   background: #303d49;
   color: #fff;
-  border: 1px solid #303d49;
 }
 
 .google-btn span {
@@ -279,35 +274,36 @@
 }
 
 .google-btn:hover {
-  background: #a58a65;
-  border-color: #a58a65;
   transform: translateY(-3px);
+  border-color: #a58a65;
+  background: #a58a65;
 }
 
 .google-btn-outline {
-  color: #303d49;
   border: 1px solid #a58a65;
+  color: #303d49;
 }
 
 .google-btn-outline:hover {
+  transform: translateY(-3px);
   background: #a58a65;
   color: #fff;
-  transform: translateY(-3px);
 }
 
 /* FOOTER */
 
 .reviews-footer {
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
   gap: 18px;
-  margin-top: 65px;
+  margin-top: 60px;
 }
 
 .reviews-footer span {
   width: 45px;
   height: 1px;
+  flex: 0 0 45px;
   background: #a58a65;
 }
 
@@ -315,26 +311,27 @@
   color: #a58a65;
   font-size: 10px;
   letter-spacing: 3px;
+  text-align: center;
 }
 
 /* SCROLL ANIMATIONS */
 
 .reviews-visible .reviews-heading {
-  animation: reviewsHeadingReveal 0.9s ease 0.1s both;
+  animation: reviewsReveal 0.9s ease 0.1s both;
 }
 
 .reviews-visible .reviews-summary {
-  animation: reviewsHeadingReveal 0.9s ease 0.2s both;
+  animation: reviewsReveal 0.9s ease 0.2s both;
 }
 
 .reviews-visible .review-card {
   animation: reviewsCardReveal 0.8s ease var(--review-delay) both;
 }
 
-@keyframes reviewsHeadingReveal {
+@keyframes reviewsReveal {
   from {
     opacity: 0;
-    translate: 0 35px;
+    translate: 0 30px;
   }
 
   to {
@@ -346,7 +343,7 @@
 @keyframes reviewsCardReveal {
   from {
     opacity: 0;
-    translate: 0 40px;
+    translate: 0 35px;
   }
 
   to {
@@ -357,14 +354,18 @@
 
 /* TABLET */
 
-@media (max-width: 600px) {
+@media (max-width: 900px) {
   .google-reviews-section {
-    padding: 70px 5% 35px;
+    padding: 75px 6% 70px;
   }
 
   .reviews-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
+  }
+
+  .review-card {
+    padding: 25px 22px;
   }
 }
 
@@ -372,15 +373,26 @@
 
 @media (max-width: 600px) {
   .google-reviews-section {
-    padding: 70px 5%;
+    padding: 65px 5% 25px;
   }
 
   .reviews-heading {
     margin-bottom: 35px;
   }
 
+  .reviews-heading > span {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .reviews-heading h2 {
+    font-size: clamp(29px, 8vw, 38px);
+    line-height: 1.25;
+  }
+
   .reviews-heading p {
     font-size: 13px;
+    line-height: 1.8;
   }
 
   .reviews-summary {
@@ -388,39 +400,79 @@
   }
 
   .reviews-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 15px;
   }
 
   .review-card {
-    min-height: 210px;
-    padding: 25px 22px;
+    min-height: 0;
+    padding: 24px 21px;
   }
 
   .review-text {
+    margin-bottom: 22px;
     font-size: 13px;
   }
 
   .reviews-actions {
     flex-direction: column;
+    gap: 12px;
     margin-top: 35px;
   }
 
   .google-btn,
   .google-btn-outline {
     width: 100%;
-    text-align: center;
+    min-height: 48px;
   }
 
   .reviews-footer {
-    margin-top: 40px;
     gap: 10px;
+    margin-top: 40px;
+  }
+
+  .reviews-footer span {
+    width: 25px;
+    flex-basis: 25px;
   }
 
   .reviews-footer p {
     font-size: 8px;
-    letter-spacing: 2px;
-    text-align: center;
+    letter-spacing: 1.5px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .google-reviews-section {
+    padding-inline: 4%;
+  }
+
+  .review-card {
+    padding: 21px 17px;
+  }
+
+  .review-user h3 {
+    font-size: 13px;
+  }
+
+  .reviews-footer p {
+    font-size: 7px;
+  }
+}
+
+/* TOUCH DEVICES */
+
+@media (hover: none) {
+  .review-card:hover {
+    transform: none;
+    box-shadow: 0 8px 30px rgba(48, 61, 73, 0.035);
+  }
+
+  .google-btn:hover,
+  .google-btn-outline:hover {
+    transform: none;
   }
 }
 

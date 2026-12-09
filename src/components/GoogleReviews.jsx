@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./GoogleReviews.css";
 
 const GOOGLE_REVIEWS_URL =
@@ -42,11 +42,13 @@ const reviews = [
 
 function GoogleReviews() {
   const [visible, setVisible] = useState(false);
+  const sectionRef = useRef(null);
 
   useEffect(() => {
-    const section = document.querySelector(".google-reviews-section");
+    const section = sectionRef.current;
+    const heading = section?.querySelector(".reviews-heading");
 
-    if (!section) return;
+    if (!section || !heading) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -55,10 +57,13 @@ function GoogleReviews() {
           observer.disconnect();
         }
       },
-      { threshold: 0.1 },
+      {
+        threshold: 0,
+        rootMargin: "0px 0px -8% 0px",
+      },
     );
 
-    observer.observe(section);
+    observer.observe(heading);
 
     return () => observer.disconnect();
   }, []);
@@ -67,9 +72,9 @@ function GoogleReviews() {
     <section
       className={`google-reviews-section ${visible ? "reviews-visible" : ""}`}
       id="reviews"
+      ref={sectionRef}
     >
       <div className="reviews-container">
-        {/* HEADING */}
         <div className="reviews-heading">
           <span>CLIENT TESTIMONIALS</span>
 
@@ -83,7 +88,6 @@ function GoogleReviews() {
           </p>
         </div>
 
-        {/* GOOGLE RATING */}
         <div className="reviews-summary">
           <div className="google-logo">
             <span className="google-g">G</span>
@@ -98,7 +102,6 @@ function GoogleReviews() {
           <p>Based on 112 Google reviews</p>
         </div>
 
-        {/* REVIEW CARDS */}
         <div className="reviews-grid">
           {reviews.map((item, index) => (
             <article
@@ -131,7 +134,6 @@ function GoogleReviews() {
           ))}
         </div>
 
-        {/* GOOGLE BUTTONS */}
         <div className="reviews-actions">
           <a
             href={GOOGLE_REVIEWS_URL}
@@ -152,7 +154,6 @@ function GoogleReviews() {
           </a>
         </div>
 
-        {/* FOOTER */}
         <div className="reviews-footer">
           <span></span>
           <p>YOUR TRUST IS OUR GREATEST REWARD</p>
