@@ -1,4 +1,9 @@
+/* ========================================
+   MIRACLE SCISSORS - ABOUT SECTION
+======================================== */
+
 .about {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7,14 +12,13 @@
   background: #f5f6f4;
 }
 
-/* ==============================
-   IMAGE
-================================ */
+/* IMAGE */
 
 .about-image {
   position: relative;
   width: 42%;
   max-width: 440px;
+  min-width: 0;
   flex-shrink: 0;
   opacity: 0;
   transform: translateX(-60px);
@@ -33,11 +37,7 @@
   transform: scale(1.03);
 }
 
-/* ==============================
-   IMAGE DECORATIVE CORNERS
-================================ */
-
-/* TOP LEFT */
+/* DECORATIVE TOP LEFT CORNER */
 
 .about-image::before {
   content: "";
@@ -55,9 +55,7 @@
   transform-origin: top left;
 }
 
-/* ==============================
-   EXPERIENCE BADGE
-================================ */
+/* EXPERIENCE BADGE */
 
 .about-experience {
   position: absolute;
@@ -87,19 +85,19 @@
   font-weight: 600;
 }
 
-/* ==============================
-   CONTENT
-================================ */
+/* CONTENT */
 
 .about-content {
+  width: 100%;
   max-width: 550px;
+  min-width: 0;
   position: relative;
   padding: 25px;
   opacity: 0;
   transform: translateX(60px);
 }
 
-/* CONTENT BOTTOM RIGHT CORNER */
+/* CONTENT DECORATIVE CORNER */
 
 .about-content::after {
   content: "";
@@ -131,21 +129,19 @@
   line-height: 1.3;
   color: #28333b;
   margin: 18px 0 10px;
+  overflow-wrap: break-word;
 }
 
-/* MIRACLE SCISSORS ANIMATED TEXT */
+/* BRAND NAME ANIMATION */
 
 .about-content h2 span {
   display: inline-block;
   position: relative;
-
   background: linear-gradient(110deg, #a58a65 20%, #e3c99e 40%, #a58a65 60%);
-
   background-size: 200% auto;
   background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-
   opacity: 0;
   transform: translateY(20px);
 }
@@ -164,13 +160,12 @@
   font-size: 16px;
   line-height: 1.9;
   color: #687078;
+  overflow-wrap: break-word;
 }
 
-/* ==============================
+/* ========================================
    SCROLL REVEAL ANIMATIONS
-================================ */
-
-/* IMAGE REVEAL */
+======================================== */
 
 .about.show .about-image {
   animation: imageReveal 1s ease-out forwards;
@@ -183,8 +178,6 @@
   }
 }
 
-/* CONTENT REVEAL */
-
 .about.show .about-content {
   animation: contentReveal 1s ease-out 0.2s forwards;
 }
@@ -196,14 +189,12 @@
   }
 }
 
-/* IMAGE CORNERS */
-
 .about.show .about-image::before {
   animation: cornerReveal 0.8s ease-out 0.5s forwards;
 }
 
-.about.show .about-image::after {
-  animation: cornerReveal 0.8s ease-out 0.7s forwards;
+.about.show .about-content::after {
+  animation: cornerReveal 0.8s ease-out 1s forwards;
 }
 
 @keyframes cornerReveal {
@@ -211,14 +202,6 @@
     transform: scale(1);
   }
 }
-
-/* CONTENT CORNER */
-
-.about.show .about-content::after {
-  animation: cornerReveal 0.8s ease-out 1s forwards;
-}
-
-/* EXPERIENCE BADGE */
 
 .about.show .about-experience {
   animation: badgeReveal 0.7s ease-out 0.9s forwards;
@@ -231,9 +214,7 @@
   }
 }
 
-/* ==============================
-   BRAND NAME ANIMATION
-================================ */
+/* BRAND NAME ANIMATION */
 
 .about.show .about-content h2 span {
   animation:
@@ -254,19 +235,54 @@
   }
 }
 
-/* ==============================
-   RESPONSIVE DESIGN
-================================ */
+/* ========================================
+   TABLETS
+======================================== */
+
+@media (max-width: 1024px) {
+  .about {
+    gap: 45px;
+    padding: 85px 6%;
+  }
+
+  .about-image {
+    width: 45%;
+    max-width: 400px;
+  }
+
+  .about-image img {
+    height: 420px;
+  }
+
+  .about-content {
+    flex: 1;
+    padding: 20px;
+  }
+
+  .about-content h2 {
+    font-size: 32px;
+  }
+
+  .about-content p {
+    font-size: 15px;
+  }
+}
+
+/* ========================================
+   TABLETS AND MOBILE
+======================================== */
 
 @media (max-width: 768px) {
   .about {
     flex-direction: column;
-    padding: 70px 7%;
+    align-items: center;
     gap: 45px;
+    padding: 70px 7%;
   }
 
   .about-image {
     width: 85%;
+    max-width: 400px;
   }
 
   .about-image img {
@@ -275,30 +291,47 @@
 
   .about-content {
     width: 100%;
-    padding: 20px;
+    max-width: 550px;
+    padding: 20px 12px;
   }
 
   .about-content h2 {
     font-size: 30px;
+    line-height: 1.3;
+  }
+
+  .about-content h3 {
+    font-size: 18px;
   }
 
   .about-content p {
     font-size: 15px;
+    line-height: 1.8;
   }
 
   .about-experience {
-    right: -15px;
-    width: 90px;
-    height: 90px;
+    width: 78px;
+    height: 78px;
+    right: -12px;
+    bottom: -18px;
+  }
+
+  .about-content::after {
+    width: 55px;
+    height: 55px;
+    right: -5px;
+    bottom: -8px;
   }
 }
 
-/* SMALL MOBILE */
+/* ========================================
+   SMALL MOBILE
+======================================== */
 
 @media (max-width: 480px) {
   .about {
-    padding: 60px 6%;
-    gap: 40px;
+    padding: 55px 6%;
+    gap: 38px;
   }
 
   .about-image {
@@ -306,11 +339,18 @@
   }
 
   .about-image img {
-    height: 320px;
+    height: 310px;
   }
 
-  .about-content h2 {
-    font-size: 27px;
+  .about-image::before {
+    width: 55px;
+    height: 55px;
+    top: -10px;
+    left: -10px;
+  }
+
+  .about-content {
+    padding: 15px 8px;
   }
 
   .about-label {
@@ -318,21 +358,86 @@
     letter-spacing: 3px;
   }
 
+  .about-content h2 {
+    font-size: 26px;
+    margin: 14px 0 12px;
+  }
+
+  .about-content h3 {
+    font-size: 17px;
+  }
+
   .about-content p {
     font-size: 14px;
     line-height: 1.8;
   }
+
+  .about-experience {
+    width: 70px;
+    height: 70px;
+    right: -10px;
+    bottom: -15px;
+  }
+
+  .about-experience span {
+    font-size: 9px;
+  }
+
+  .about-experience strong {
+    font-size: 17px;
+  }
 }
 
-/* ==============================
+/* ========================================
+   EXTRA SMALL MOBILE
+======================================== */
+
+@media (max-width: 360px) {
+  .about {
+    padding-left: 5%;
+    padding-right: 5%;
+    gap: 32px;
+  }
+
+  .about-image {
+    width: 90%;
+  }
+
+  .about-image img {
+    height: 270px;
+  }
+
+  .about-content h2 {
+    font-size: 23px;
+  }
+
+  .about-content h3 {
+    font-size: 16px;
+  }
+
+  .about-content p {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   TOUCH DEVICES
+======================================== */
+
+@media (hover: none) {
+  .about-image img:hover {
+    transform: none;
+  }
+}
+
+/* ========================================
    ACCESSIBILITY
-================================ */
+======================================== */
 
 @media (prefers-reduced-motion: reduce) {
   .about-image,
   .about-content,
   .about-image::before,
-  .about-image::after,
   .about-content::after,
   .about-experience,
   .about-content h2 span {
@@ -344,5 +449,31 @@
   .about-content h2 span {
     background: none;
     -webkit-text-fill-color: #a58a65;
+  }
+}
+
+/* MEDIUM TABLETS */
+
+@media (min-width: 769px) and (max-width: 900px) {
+  .about {
+    padding: 75px 5%;
+    gap: 30px;
+  }
+
+  .about-image {
+    width: 40%;
+  }
+
+  .about-image img {
+    height: 370px;
+  }
+
+  .about-content h2 {
+    font-size: 29px;
+  }
+
+  .about-content p {
+    font-size: 14px;
+    line-height: 1.8;
   }
 }

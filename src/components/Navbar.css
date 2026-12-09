@@ -1,4 +1,6 @@
-/* NAVBAR */
+/* ========================================
+   MIRACLE SCISSORS - NAVBAR
+======================================== */
 
 .navbar {
   width: 100%;
@@ -34,6 +36,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
+  min-width: 0;
 }
 
 .navbar-logo h2 {
@@ -43,6 +46,7 @@
   color: #303d49;
   letter-spacing: 0.3px;
   margin: 0;
+  white-space: nowrap;
 }
 
 .logo-text span {
@@ -94,7 +98,7 @@
   width: 100%;
 }
 
-/* APPOINTMENT BUTTON */
+/* DESKTOP APPOINTMENT BUTTON */
 
 .nav-button {
   padding: 13px 21px;
@@ -188,24 +192,23 @@
 @media (max-width: 800px) {
   .navbar {
     min-height: 75px;
+    height: auto;
     padding: 12px 5%;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
   }
 
   .navbar-logo {
-    width: auto;
-    justify-content: flex-start;
-    margin-right: auto;
     gap: 10px;
+    margin-right: auto;
+    min-width: 0;
   }
 
   .navbar-logo img {
     width: 48px;
     height: 48px;
+    flex-shrink: 0;
   }
 
   .navbar-logo h2 {
@@ -214,7 +217,8 @@
 
   .menu-toggle {
     display: block;
-    margin-left: auto;
+    flex-shrink: 0;
+    margin-left: 10px;
   }
 
   .navbar > .nav-button {
@@ -223,11 +227,17 @@
 
   .nav-links {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
     width: 100%;
+    max-width: 100%;
     flex-direction: column;
     align-items: center;
     gap: 23px;
-    padding: 25px 0 15px;
+    padding: 25px 15px;
+    background: #f5f6f4;
+    box-shadow: 0 8px 15px rgba(48, 61, 73, 0.08);
   }
 
   .nav-links.open {

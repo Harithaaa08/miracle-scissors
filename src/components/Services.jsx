@@ -84,20 +84,35 @@ const services = [
 function Services() {
   const sectionRef = useRef(null);
   const trackRef = useRef(null);
+  const viewportRef = useRef(null);
 
-  // HORIZONTAL SCROLL
+  // RESPONSIVE HORIZONTAL SCROLL
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
+    const viewport = viewportRef.current;
 
-    if (!section || !track) return;
+    if (!section || !track || !viewport) return;
 
-    let animationFrame;
+    let animationFrame = null;
+
+    const mobileQuery = window.matchMedia("(max-width: 600px)");
 
     const updateScroll = () => {
-      const maxScroll = Math.max(0, track.scrollWidth - window.innerWidth);
+      if (mobileQuery.matches) {
+        // MOBILE: NATURAL TOUCH SCROLLING
+        section.style.height = "auto";
+        track.style.transform = "none";
+        return;
+      }
 
-      section.style.height = `${window.innerHeight + maxScroll}px`;
+      // DESKTOP AND TABLET
+      const maxScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
+
+      const viewportHeight = window.innerHeight;
+
+      // SECTION HEIGHT CONTROLS THE HORIZONTAL SCROLL DURATION
+      section.style.height = `${viewportHeight + maxScroll}px`;
 
       const rect = section.getBoundingClientRect();
 
@@ -108,32 +123,63 @@ function Services() {
     };
 
     const handleScroll = () => {
-      cancelAnimationFrame(animationFrame);
+      if (mobileQuery.matches) return;
 
-      animationFrame = requestAnimationFrame(updateScroll);
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+      }
+
+      animationFrame = requestAnimationFrame(() => {
+        updateScroll();
+        animationFrame = null;
+      });
     };
 
     const handleResize = () => {
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+        animationFrame = null;
+      }
+
       updateScroll();
     };
 
+    // INITIAL CALCULATION
     updateScroll();
 
+    // LISTENERS
     window.addEventListener("scroll", handleScroll, {
       passive: true,
     });
 
     window.addEventListener("resize", handleResize);
 
+    mobileQuery.addEventListener("change", handleResize);
+
+    // RECALCULATE WHEN TRACK OR VIEWPORT DIMENSIONS CHANGE
+    const resizeObserver = new ResizeObserver(handleResize);
+
+    resizeObserver.observe(track);
+    resizeObserver.observe(viewport);
+
     return () => {
-      cancelAnimationFrame(animationFrame);
+      if (animationFrame !== null) {
+        cancelAnimationFrame(animationFrame);
+      }
 
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("resize", handleResize);
+
+      mobileQuery.removeEventListener("change", handleResize);
+
+      resizeObserver.disconnect();
+
+      section.style.height = "";
+      track.style.transform = "";
     };
   }, []);
 
-  // SCROLL REVEAL ANIMATION - PLAY ONLY ONCE
+  // SCROLL REVEAL ANIMATION
   useEffect(() => {
     const section = sectionRef.current;
     const heading = section?.querySelector(".services-heading");
@@ -144,8 +190,6 @@ function Services() {
       ([entry]) => {
         if (entry.isIntersecting) {
           section.classList.add("is-visible");
-
-          // Stop observing after the first animation trigger
           observer.disconnect();
         }
       },
@@ -179,7 +223,7 @@ function Services() {
 
         {/* SERVICES CARDS */}
 
-        <div className="services-viewport">
+        <div className="services-viewport" ref={viewportRef}>
           <div className="services-track" ref={trackRef}>
             {services.map((service) => (
               <article className="service-card" key={service.number}>

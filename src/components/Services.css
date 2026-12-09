@@ -1,10 +1,11 @@
 /* =================================
-   SERVICES SECTION
+   MIRACLE SCISSORS - SERVICES
 ================================= */
 
 .services-section {
   position: relative;
   width: 100%;
+  max-width: 100%;
   background: #ffffff;
   overflow: clip;
 }
@@ -13,7 +14,9 @@
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   min-height: 650px;
+
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -26,7 +29,7 @@
 
 .services-heading {
   text-align: center;
-  padding-top: 35px;
+  padding: 35px 15px 0;
   margin-bottom: 40px;
   flex-shrink: 0;
 
@@ -65,7 +68,8 @@
 
 .services-viewport {
   width: 100%;
-  overflow: visible;
+  max-width: 100%;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
@@ -85,6 +89,7 @@
   width: 28vw;
   max-width: 370px;
   min-width: 270px;
+
   text-align: center;
   flex-shrink: 0;
   position: relative;
@@ -156,11 +161,14 @@
   display: inline-block;
   margin-top: 15px;
   padding: 10px 28px;
+
   background: #c9c0b4;
   color: #ffffff;
+
   border-radius: 30px;
   text-decoration: none;
   font-size: 13px;
+
   transition: all 0.3s ease;
 }
 
@@ -178,8 +186,10 @@
   align-items: center;
   justify-content: center;
   gap: 12px;
+
   margin-top: 25px;
   color: #a58a65;
+
   font-size: 10px;
   letter-spacing: 3px;
   flex-shrink: 0;
@@ -197,8 +207,6 @@
    SCROLL REVEAL ANIMATIONS
 ================================= */
 
-/* HEADING */
-
 .services-section.is-visible .services-heading {
   animation: headingReveal 0.9s ease 0.1s both;
 }
@@ -215,7 +223,7 @@
   }
 }
 
-/* CARDS ONE BY ONE */
+/* CARD REVEAL */
 
 .services-section.is-visible .service-card {
   animation: cardReveal 0.9s ease both;
@@ -257,7 +265,7 @@
   }
 }
 
-/* IMAGE ZOOM REVEAL */
+/* IMAGE REVEAL */
 
 .services-section.is-visible .service-image img {
   animation: imageReveal 1.1s ease both;
@@ -275,19 +283,15 @@
   }
 }
 
-/* CARD NUMBER */
+/* CARD CONTENT */
 
 .services-section.is-visible .service-number {
   animation: contentReveal 0.7s ease 0.25s both;
 }
 
-/* CARD TITLE */
-
 .services-section.is-visible .service-card h3 {
   animation: contentReveal 0.7s ease 0.35s both;
 }
-
-/* CARD DESCRIPTION */
 
 .services-section.is-visible .service-card p {
   animation: contentReveal 0.7s ease 0.45s both;
@@ -305,7 +309,7 @@
   }
 }
 
-/* SCROLL INDICATOR */
+/* SCROLL LABEL */
 
 .services-section.is-visible .services-scroll-label {
   animation: labelReveal 0.9s ease 1.5s both;
@@ -320,8 +324,6 @@
     opacity: 1;
   }
 }
-
-/* SCROLL LINE */
 
 .services-section.is-visible .scroll-line {
   animation: lineMove 1.8s ease-in-out 1.5s infinite;
@@ -363,27 +365,70 @@
 ================================= */
 
 @media (max-width: 600px) {
+  .services-section {
+    height: auto !important;
+    overflow: clip;
+  }
+
   .services-sticky {
-    min-height: 600px;
+    position: relative;
+    top: auto;
+
+    height: auto;
+    min-height: 0;
+
+    padding: 55px 0 35px;
+    overflow: visible;
   }
 
   .services-heading {
-    padding: 25px 15px 0;
-    margin-bottom: 25px;
+    width: 100%;
+    padding: 0 15px;
+    margin-bottom: 20px;
+  }
+
+  .services-heading > span {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .services-heading h2 {
+    font-size: clamp(30px, 8vw, 38px);
   }
 
   .services-heading p {
     font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .services-viewport {
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .services-viewport::-webkit-scrollbar {
+    display: none;
   }
 
   .services-track {
-    gap: 22px;
-    padding: 15px 10vw;
+    width: max-content;
+    gap: 20px;
+    padding: 15px 8vw 25px;
+    transform: none !important;
+    will-change: auto;
   }
 
   .service-card {
-    width: 80vw;
-    min-width: 80vw;
+    width: 84vw;
+    min-width: 84vw;
+    max-width: 400px;
+
+    scroll-snap-align: center;
   }
 
   .service-image {
@@ -391,16 +436,46 @@
   }
 
   .service-card h3 {
-    font-size: 29px;
+    font-size: 27px;
   }
 
   .service-card p {
     font-size: 13px;
-    min-height: auto;
+    line-height: 1.7;
+    min-height: 0;
+    padding: 0 5px;
+  }
+
+  .service-button {
+    margin-top: 12px;
   }
 
   .services-scroll-label {
-    margin-top: 20px;
+    margin-top: 10px;
+    font-size: 9px;
+  }
+}
+
+/* =================================
+   SMALL PHONES
+================================= */
+
+@media (max-width: 380px) {
+  .service-card {
+    width: 86vw;
+    min-width: 86vw;
+  }
+
+  .service-image {
+    height: 205px;
+  }
+
+  .service-card h3 {
+    font-size: 24px;
+  }
+
+  .services-heading h2 {
+    font-size: 32px;
   }
 }
 

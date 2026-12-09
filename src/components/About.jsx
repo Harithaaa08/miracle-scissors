@@ -6,6 +6,7 @@ function About() {
 
   useEffect(() => {
     const section = aboutRef.current;
+    if (!section) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -14,10 +15,10 @@ function About() {
           observer.unobserve(section);
         }
       },
-      { threshold: 0.2 },
+      { threshold: 0.15 },
     );
 
-    if (section) observer.observe(section);
+    observer.observe(section);
 
     return () => observer.disconnect();
   }, []);
